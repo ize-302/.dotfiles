@@ -2,9 +2,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Enable auto format
-vim.g.lazyvim_eslint_auto_format = true
-
 -- show number
 vim.o.number = true
 
@@ -43,18 +40,15 @@ vim.o.cursorline = true
 -- copy indentation from current line when creating new line
 vim.o.autoindent = true
 
--- Enable persistent undo
+-- Enable persistent undo (uses Neovim's default state/undo dir and creates it automatically)
 vim.opt.undofile = true
-vim.opt.undodir = vim.fn.expand("~/.local/share/nvim/undo//")
 
 -- Enable Treesitter-based code folding
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99 -- Start with all folds open
 
--- set max length of text width
+-- Soft-wrap long lines visually without inserting hard line breaks in code
 vim.opt.wrap = true
-vim.opt.textwidth = 80
 vim.opt.linebreak = true
 vim.opt.list = false
-vim.opt.formatoptions:append("t")

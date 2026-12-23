@@ -32,3 +32,14 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.hl.on_yank()
 	end,
 })
+
+-- Hard-wrap prose files at 80 columns instead of code files
+vim.api.nvim_create_autocmd("FileType", {
+	desc = "Enable textwidth wrapping for prose filetypes",
+	group = vim.api.nvim_create_augroup("prose-wrap", { clear = true }),
+	pattern = { "markdown", "text", "gitcommit" },
+	callback = function()
+		vim.opt_local.textwidth = 80
+		vim.opt_local.formatoptions:append("t")
+	end,
+})

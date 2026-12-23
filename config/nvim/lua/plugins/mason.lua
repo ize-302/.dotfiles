@@ -38,4 +38,16 @@ require("mason-tool-installer").setup({
 require("mason-nvim-dap").setup({
 	ensure_installed = { "python", "delve" },
 	automatic_installation = true,
+	handlers = {
+		function(config)
+			require("mason-nvim-dap").default_setup(config)
+		end,
+		delve = function(config)
+			local existing = require("dap").configurations.go
+			require("mason-nvim-dap").default_setup(config)
+			if existing then
+				require("dap").configurations.go = existing
+			end
+		end,
+	},
 })

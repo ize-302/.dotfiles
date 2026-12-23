@@ -1,13 +1,6 @@
--- Use snacks.nvim as the vim.notify handler
-local fallback_notify = vim.notify
-vim.notify = function(msg, level, opts)
-	if not _G.Snacks then
-		fallback_notify(msg, level, opts)
-		return
-	end
-	Snacks.notify(msg, vim.tbl_extend("force", opts or {}, { level = level }))
-end
-
+-- snacks.nvim (loaded in snacks.lua) sets vim.notify via its notifier module
 vim.keymap.set("n", "<leader>un", function()
-	Snacks.notifier.hide()
+	if _G.Snacks then
+		Snacks.notifier.hide()
+	end
 end, { desc = "Dismiss All Notifications" })

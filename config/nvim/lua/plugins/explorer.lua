@@ -1,7 +1,5 @@
 vim.pack.add({ "https://github.com/nvim-tree/nvim-tree.lua" })
 
--- nvim-web-devicons is mocked by mini.icons (loaded in mini-icons.lua)
-
 local WIDTH_RATIO = 0.4
 local HEIGHT_RATIO = 0.8
 
